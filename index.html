@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send small Parcel · Ahmedabad ↔ Mumbai pilot</title>
+<meta name="description" content="Send documents and small items between Ahmedabad and Mumbai with a verified traveler who's already going.">
+<style>
+  /* ===== Edit these to rebrand ===== */
+  :root{
+    --brand:#0f766e; --brand-dark:#115e59; --brand-soft:#e6f4f2;
+    --accent:#f59e0b;
+    --ink:#1c2430; --muted:#5b6675; --line:#e3e7ec; --bg:#fbfaf7; --card:#ffffff;
+    --bad:#b42318; --bad-soft:#fdecea; --good:#0f766e; --good-soft:#e6f4f2;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--brand)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  section{padding:64px 0}
+  h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+  h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:10px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:32px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:1.15rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+  .logo span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;font-size:.95rem}
+  .pill{font-size:.78rem;font-weight:600;background:#fff4dd;color:#8a5300;border:1px solid #f6d79a;padding:4px 10px;border-radius:999px;white-space:nowrap}
+
+  /* hero */
+  .hero{padding:72px 0 56px}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.3rem);max-width:760px;margin-bottom:18px}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero p{font-size:1.12rem;color:var(--muted);max-width:640px;margin-bottom:28px}
+  .route{display:inline-flex;align-items:center;gap:10px;font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:22px;font-size:.95rem}
+  .route i{font-style:normal;color:var(--brand)}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+  .btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--brand);font-size:1rem;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-dark);border-color:var(--brand-dark)}
+  .btn-ghost{background:transparent;color:var(--brand)}
+  .btn-ghost:hover{background:var(--brand-soft)}
+  .fine{font-size:.88rem;color:var(--muted)}
+
+  /* steps */
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:800;margin-bottom:12px}
+  .card h3{font-size:1.08rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.97rem}
+
+  .alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  .who .card{padding:28px}
+  .who .tag{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--brand);margin-bottom:6px}
+
+  ul.ticks{list-style:none;display:grid;gap:12px}
+  ul.ticks li{padding-left:30px;position:relative}
+  ul.ticks li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--good-soft);color:var(--good);font-size:.75rem;font-weight:800;display:grid;place-items:center;margin-top:3px}
+  ul.ticks b{display:block}
+
+  .allow h3{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+  .allow .yes{border-top:4px solid var(--good)}
+  .allow .no{border-top:4px solid var(--bad)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.9rem;padding:5px 11px;border-radius:999px;background:var(--good-soft);color:#0b5a53}
+  .no .chip{background:var(--bad-soft);color:var(--bad)}
+
+  .note{background:#fff8ea;border:1px solid #f6d79a;border-radius:var(--radius);padding:24px 26px}
+  .note h3{margin-bottom:8px}
+  .note p{color:#5a4a2a}
+
+  .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px}
+  .price strong{font-size:2rem;color:var(--brand)}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::after{content:"+";color:var(--brand);font-size:1.3rem;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px}
+
+  /* form */
+  .formbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;max-width:720px}
+  .tabs{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:24px}
+  .tab{flex:1;padding:11px;border:0;background:transparent;border-radius:9px;font-weight:700;font-family:inherit;font-size:.97rem;color:var(--muted);cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--brand);color:#fff}
+  form{display:none;gap:16px}
+  form.active{display:grid}
+  .row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  @media (max-width:600px){.row{grid-template-columns:1fr}}
+  label{font-weight:600;font-size:.93rem;display:grid;gap:6px}
+  input,select,textarea{font:inherit;font-size:1rem;padding:11px 12px;border:1px solid #cdd4dc;border-radius:10px;background:#fff;color:var(--ink);width:100%}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+  textarea{min-height:80px;resize:vertical}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:.92rem;color:var(--muted)}
+  .check input{width:18px;height:18px;margin-top:3px;flex:none}
+  form .btn{width:100%;text-align:center}
+  .ok{display:none;background:var(--good-soft);color:#0b5a53;border-radius:10px;padding:14px 16px;font-weight:600}
+
+  footer{padding:36px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+  footer .wrap{display:grid;gap:8px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><span>S</span><b class="brand-name">Saathi Parcel</b></a>
+    <span class="pill">Pilot · Ahmedabad ↔ Mumbai</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="route">Ahmedabad <i>⇄</i> Mumbai</div>
+    <h1>Send a parcel to Mumbai with <em>someone who's already going.</em></h1>
+    <p>Skip the courier. We connect you with a verified traveler from Ahmedabad heading to Mumbai (or the other way around) to carry your documents and small items, faster and more personally, at a fair price.</p>
+    <div class="btns">
+      <a href="#join" class="btn btn-primary" data-tab="sender">Send something</a>
+      <a href="#join" class="btn btn-ghost" data-tab="traveler">I'm travelling, I want to carry</a>
+    </div>
+    <p class="fine">Pilot launch: Ahmedabad ↔ Mumbai only. Limited spots.</p>
+  </div>
+</header>
+
+<!-- HOW IT WORKS -->
+<section class="alt" id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Four steps, with a check at every handover.</p>
+    <div class="grid g4">
+      <div class="card"><div class="num">1</div><h3>Tell us what and where</h3><p>Share what you're sending, the route, and when you need it there.</p></div>
+      <div class="card"><div class="num">2</div><h3>We match you with a verified traveler</h3><p>We check ID and phone number for every traveler and sender before connecting you.</p></div>
+      <div class="card"><div class="num">3</div><h3>Hand over in person, with inspection</h3><p>The traveler sees the item at pickup. No sealed mystery packages, ever.</p></div>
+      <div class="card"><div class="num">4</div><h3>Delivered and confirmed</h3><p>The receiver confirms with a one-time code. Payment is released to the traveler only after delivery.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="who">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <p class="lead">Two sides of the same trip.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="tag">Sending something?</div>
+        <h3>For the things a courier makes complicated</h3>
+        <p>Documents, gifts, homemade food, forgotten essentials, small items for family or friends. Things a courier makes expensive or complicated.</p>
+        <p style="margin-top:16px"><a href="#join" data-tab="sender"><b>Send something →</b></a></p>
+      </div>
+      <div class="card">
+        <div class="tag">Travelling anyway?</div>
+        <h3>Earn on a trip you're already taking</h3>
+        <p>Carry only what you've seen and are comfortable with. You decide what you accept.</p>
+        <p style="margin-top:16px"><a href="#join" data-tab="traveler"><b>Register as a traveler →</b></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY + SAFETY -->
+<section class="alt">
+  <div class="wrap grid g2" style="gap:40px">
+    <div>
+      <h2>Why people use it</h2>
+      <ul class="ticks" style="margin-top:22px">
+        <li><b>Personal</b>Your item travels with a real person, not through a sorting hub.</li>
+        <li><b>Often faster</b>Same-day or next-day delivery when a traveler is going your way.</li>
+        <li><b>Fair pricing</b>A clear, upfront price. No hidden charges.</li>
+        <li><b>Traveler earnings</b>Travelers keep most of the fee for a trip they're already making.</li>
+      </ul>
+    </div>
+    <div id="safety">
+      <h2>Safety and trust</h2>
+      <p class="fine" style="margin-bottom:18px">Carrying things for others should never put anyone at risk.</p>
+      <ul class="ticks">
+        <li>Every traveler and sender is ID-verified.</li>
+        <li>Items are inspected at handover. Travelers never carry sealed or unknown packages.</li>
+        <li>Photos are taken at pickup and delivery.</li>
+        <li>Payment is held and released only after delivery is confirmed.</li>
+        <li>Both sides see a clear list of what's not allowed.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ALLOWED -->
+<section class="allow">
+  <div class="wrap">
+    <h2>What you can and can't send</h2>
+    <p class="lead">Small, inspectable items under 2 kg during the pilot.</p>
+    <div class="grid g2">
+      <div class="card yes">
+        <h3>✓ Allowed (pilot)</h3>
+        <div class="chips">
+          <span class="chip">Documents</span><span class="chip">Books</span><span class="chip">Clothing</span>
+          <span class="chip">Small gifts</span><span class="chip">Homemade food (sealed, fresh)</span>
+          <span class="chip">Accessories</span><span class="chip">Other small, non-restricted items</span>
+        </div>
+      </div>
+      <div class="card no">
+        <h3>✕ Not allowed</h3>
+        <div class="chips">
+          <span class="chip">Medicines / prescription drugs</span><span class="chip">Cash</span>
+          <span class="chip">Jewellery or valuables</span><span class="chip">Electronics with batteries</span>
+          <span class="chip">Liquids and chemicals</span><span class="chip">Flammable or hazardous items</span>
+          <span class="chip">Alcohol</span><span class="chip">Tobacco</span>
+          <span class="chip">Anything illegal or restricted</span>
+          <span class="chip">Sealed packages the traveler can't inspect</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HONEST NOTE + PRICING -->
+<section style="padding-top:0">
+  <div class="wrap grid g2">
+    <div class="note">
+      <h3>An honest note about this pilot</h3>
+      <p>We're just getting started. This is an early pilot on one route, run with a small, carefully screened group. Parcels aren't insured at this stage, so please send items you're comfortable with. We'll tell you plainly what we can and can't promise.</p>
+    </div>
+    <div class="card">
+      <h3>Pricing</h3>
+      <div class="price" style="margin:8px 0"><strong class="price-range">₹[X] – ₹[Y]</strong><span class="fine">depending on size and urgency</span></div>
+      <p>You'll see the full price before you confirm. No surprises.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt">
+  <div class="wrap" style="max-width:760px">
+    <h2 style="margin-bottom:22px">FAQ</h2>
+    <details><summary>Is this safe for travelers?</summary><p>Travelers choose what to carry and always inspect items first. We never ask anyone to carry something they haven't seen.</p></details>
+    <details><summary>What if the parcel doesn't arrive?</summary><p>Payment is released only after delivery is confirmed. During the pilot we can't offer insurance, so please avoid sending high-value items.</p></details>
+    <details><summary>How fast is it?</summary><p>It depends on when a traveler is going your way. We'll tell you the expected date before you commit.</p></details>
+    <details><summary>Can I send medicines or valuables?</summary><p>No. This protects both senders and travelers.</p></details>
+    <details><summary>Who are the travelers?</summary><p>Everyday people taking a train or bus trip between the two cities, verified by us.</p></details>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="wrap">
+    <h2>Join the pilot</h2>
+    <p class="lead">Fill this in and it opens WhatsApp with your details ready to send. We'll reply within 24 hours. No spam, and we never share your details.</p>
+
+    <div class="formbox">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-target="sender">I want to send</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="traveler">I'm travelling</button>
+      </div>
+
+      <!-- SENDER -->
+      <form id="sender" class="active" data-kind="Sender">
+        <div class="row">
+          <label>Name<input name="Name" required autocomplete="name"></label>
+          <label>WhatsApp number<input name="WhatsApp" type="tel" required autocomplete="tel" placeholder="+91"></label>
+        </div>
+        <div class="row">
+          <label>Route
+            <select name="Route" required>
+              <option>Ahmedabad → Mumbai</option><option>Mumbai → Ahmedabad</option>
+            </select>
+          </label>
+          <label>Approximate weight
+            <select name="Weight" required>
+              <option>Under 500 g</option><option>500 g – 1 kg</option><option>1 – 2 kg</option><option>Over 2 kg</option>
+            </select>
+          </label>
+        </div>
+        <label>What do you want to send?<textarea name="Item" required placeholder="e.g. documents for my brother, a box of homemade thepla"></textarea></label>
+        <div class="row">
+          <label>Needed by<input name="Needed by" type="date" required></label>
+          <label>How often do you send things to other cities?
+            <select name="Frequency" required>
+              <option>This would be my first time</option><option>A few times a year</option><option>About once a month</option><option>Several times a month</option>
+            </select>
+          </label>
+        </div>
+        <label class="check"><input type="checkbox" required>I've read the not-allowed list and understand the traveler will inspect the item at handover.</label>
+        <button class="btn btn-primary" type="submit">Join the pilot</button>
+        <div class="ok">WhatsApp should have opened with your details. Just tap send.</div>
+      </form>
+
+      <!-- TRAVELER -->
+      <form id="traveler" data-kind="Traveler">
+        <div class="row">
+          <label>Name<input name="Name" required autocomplete="name"></label>
+          <label>WhatsApp number<input name="WhatsApp" type="tel" required autocomplete="tel" placeholder="+91"></label>
+        </div>
+        <div class="row">
+          <label>Route
+            <select name="Route" required>
+              <option>Ahmedabad → Mumbai</option><option>Mumbai → Ahmedabad</option><option>Both directions</option>
+            </select>
+          </label>
+          <label>Next travel date<input name="Travel date" type="date" required></label>
+        </div>
+        <div class="row">
+          <label>Mode of travel
+            <select name="Mode" required><option>Train</option><option>Bus</option></select>
+          </label>
+          <label>How often do you travel this route?
+            <select name="Frequency" required>
+              <option>Once or twice a year</option><option>Every few months</option><option>About once a month</option><option>Weekly or more</option>
+            </select>
+          </label>
+        </div>
+        <label>What are you comfortable carrying?<textarea name="Comfortable carrying" placeholder="e.g. documents and small packets only, nothing heavier than 1 kg"></textarea></label>
+        <label class="check"><input type="checkbox" required>I'll only carry items I've inspected myself, and I'll follow the not-allowed list.</label>
+        <button class="btn btn-primary" type="submit">Join the pilot</button>
+        <div class="ok">WhatsApp should have opened with your details. Just tap send.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b class="brand-name">Saathi Parcel</b> is an early pilot. By joining you agree to follow the not-allowed list and handover rules.</div>
+    <div>Contact: <span class="contact">[your WhatsApp number or email]</span></div>
+  </div>
+</footer>
+
+<script>
+  /* ===== Edit these before you share the page ===== */
+  const CONFIG = {
+    brand:    "Send small Parcel",        // your brand name
+    whatsapp: "917990498223",                      // your number with country code, digits only, e.g. "919876543210"
+    contact:  "[vinayvivek90@gmail.com]",
+    price:    "₹[X] – ₹[Y]"
+  };
+
+  document.querySelectorAll(".brand-name").forEach(el => el.textContent = CONFIG.brand);
+  document.querySelector(".contact").textContent = CONFIG.contact;
+  document.querySelector(".price-range").textContent = CONFIG.price;
+  document.title = CONFIG.brand + " · Ahmedabad ↔ Mumbai pilot";
+
+  // Tabs
+  function showTab(id){
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.target === id));
+    document.querySelectorAll("form").forEach(f => f.classList.toggle("active", f.id === id));
+  }
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => showTab(t.dataset.target)));
+  document.querySelectorAll("[data-tab]").forEach(a => a.addEventListener("click", () => showTab(a.dataset.tab)));
+
+  // Submit -> prefilled WhatsApp message
+  document.querySelectorAll("form").forEach(form => {
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const lines = [`*${CONFIG.brand} pilot: ${form.dataset.kind}*`];
+      new FormData(form).forEach((v, k) => { if (String(v).trim()) lines.push(`${k}: ${v}`); });
+      const text = encodeURIComponent(lines.join("\n"));
+      if (!CONFIG.whatsapp) {
+        alert("Set CONFIG.whatsapp in the page's script to your WhatsApp number first.\n\nMessage that would be sent:\n\n" + lines.join("\n"));
+        return;
+      }
+      window.open(`https://wa.me/${CONFIG.whatsapp}?text=${text}`, "_blank");
+      form.querySelector(".ok").style.display = "block";
+    });
+  });
+</script>
+</body>
+</html>
