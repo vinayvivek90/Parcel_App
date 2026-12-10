@@ -230,8 +230,9 @@
     </div>
     <div class="card">
       <h3>Pricing</h3>
-      <div class="price" style="margin:8px 0"><strong class="price-range">Free for pilot, you need to manage payment with sender or traveller</strong><span class="fine">depending on size and urgency</span></div>
-      <p>You'll see the full price before you confirm. No surprises.</p>
+      <div class="price" style="margin:8px 0"><strong class="price-range">Free during the pilot</strong></div>
+      <p>We don't charge a platform fee while we test. Any fee for the trip is agreed directly between the sender and the traveler.</p>
+      <p style="margin-top:10px">Our actual pricing will be announced once pilot testing is complete. Help us set it fairly: <a href="#join"><b>tell us what you'd pay →</b></a></p>
     </div>
   </div>
 </section>
@@ -287,6 +288,15 @@
             </select>
           </label>
         </div>
+        <div class="row">
+          <label>How much would you be willing to pay for this delivery?
+            <select name="Willing to pay" required>
+              <option value="">Choose an amount</option>
+              <option>Under ₹100</option><option>₹100 – ₹200</option><option>₹200 – ₹350</option><option>₹350 – ₹500</option><option>More than ₹500</option><option>Not sure yet</option>
+            </select>
+          </label>
+          <label>What would a courier charge you for this? (optional)<input name="Courier price" inputmode="numeric" placeholder="e.g. ₹250"></label>
+        </div>
         <label class="check"><input type="checkbox" required>I've read the not-allowed list and understand the traveler will inspect the item at handover.</label>
         <button class="btn btn-primary" type="submit">Join the pilot</button>
         <div class="ok">WhatsApp should have opened with your details. Just tap send.</div>
@@ -317,6 +327,12 @@
           </label>
         </div>
         <label>What are you comfortable carrying?<textarea name="Comfortable carrying" placeholder="e.g. documents and small packets only, nothing heavier than 1 kg"></textarea></label>
+        <label>What fee would make it worth carrying one small parcel?
+          <select name="Expected fee" required>
+            <option value="">Choose an amount</option>
+            <option>Under ₹100</option><option>₹100 – ₹200</option><option>₹200 – ₹350</option><option>₹350 – ₹500</option><option>More than ₹500</option><option>I'd carry it for free</option>
+          </select>
+        </label>
         <label class="check"><input type="checkbox" required>I'll only carry items I've inspected myself, and I'll follow the not-allowed list.</label>
         <button class="btn btn-primary" type="submit">Join the pilot</button>
         <div class="ok">WhatsApp should have opened with your details. Just tap send.</div>
@@ -338,7 +354,7 @@
     brand:    "Send small Parcel",        // your brand name
     whatsapp: "917990498223",                      // your number with country code, digits only, e.g. "919876543210"
     contact:  "[vinayvivek90@gmail.com]",
-    price:    "Free for pilot, you need to manage payment with sender or traveller"
+    price:    "Free during the pilot"
   };
 
   document.querySelectorAll(".brand-name").forEach(el => el.textContent = CONFIG.brand);
