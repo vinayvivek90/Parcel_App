@@ -362,6 +362,16 @@
   document.querySelector(".price-range").textContent = CONFIG.price;
   document.title = CONFIG.brand + " · Ahmedabad ↔ Mumbai pilot";
 
+  // Block past dates in every date field (uses the visitor's local date)
+  const now = new Date();
+  const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  document.querySelectorAll('input[type="date"]').forEach(d => {
+    d.min = today;
+    d.addEventListener("input", () => {
+      d.setCustomValidity(d.value && d.value < today ? "Please pick today or a later date." : "");
+    });
+  });
+
   // Tabs
   function showTab(id){
     document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.target === id));
